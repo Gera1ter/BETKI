@@ -1,4 +1,12 @@
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, .18), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(34, 211, 238, .14), transparent 35%),
+    #050507;
 }
+.neon-nav { border-bottom: 1px solid rgba(139, 92, 246, .45); }
+.navbar-brand, h1 { color: #22d3ee; text-shadow: 0 0 14px rgba(34, 211, 238, .6); }
+.card { background: rgba(10, 10, 15, .92); border-color: rgba(139, 92, 246, .45); }
+.card:hover { box-shadow: 0 0 28px rgba(139, 92, 246, .35); }
+img { max-width: 100%; height: auto; }

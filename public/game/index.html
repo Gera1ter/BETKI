@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="arcade">
+        <header class="header">
+            <div>
+                <h1>NEON DODGE</h1>
+                <p>GERALTER // NEON-ARCADE</p>
+            </div>
+            <div class="score">
+                SCORE
+                <span id="score">0000</span>
+            </div>
+        </header>
+        <section class="game-container">
+            <canvas id="game"></canvas>
+            <div class="overlay">
+                <div class="status" id="status">
+                    <span class="dot"></span>
+                    <span id="modeText">
+                        AUTOPLAY
+                    </span>
+                </div>
+            </div>
+        </section>
+        <div class="control-area">
+            <button
+                id="controlButton"
+                class="control-button"
+                type="button"
+            >
+                🎮 TAKE CONTROL
+            </button>
+            <p id="controlHint">
+                CLICK THE BUTTON OR GAME FIELD TO TAKE CONTROL
+            </p>
+        </div>
+        <footer>
+            <span id="patternText">
+                RANDOM PATTERN
+            </span>
+            <span>◈</span>
+            <span id="footerMode">
+                AUTONOMOUS MODE
+            </span>
+        </footer>
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
