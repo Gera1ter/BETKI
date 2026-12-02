@@ -1,20 +1,17 @@
 const mongoose = require('mongoose');
-var schema = mongoose.Schema({ name: String });
-
-schema.methods.glow = function() {
-  console.log(this.name + ' светится');
-};
-
-const Topic = mongoose.model('Topic', schema);
+var Topic = require('./models/topic.js').Topic;
 
 async function main() {
   try {
     await mongoose.connect('mongodb://127.0.0.1:27017/testMongooseNeon', {
       serverSelectionTimeoutMS: 5000
     });
-    const kitty = new Topic({ name: 'Неон' });
-    await kitty.save();
-    kitty.glow();
+    var topic = await Topic.findOne({ nick: 'dodge' });
+    if (!topic) {
+      topic = new Topic({ title: 'Neon Dodge', nick: 'dodge' });
+      await topic.save();
+    }
+    console.log('Сохранено');
   } finally {
     await mongoose.disconnect();
   }
