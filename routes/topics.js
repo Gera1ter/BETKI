@@ -2,10 +2,6 @@ var express = require('express');
 var router = express.Router();
 var Topic = require('../models/topic').Topic;
 
-router.get('/', function(req, res, next) {
-  res.send('Новый маршрутизатор, для маршрутов, начинающихся с topics');
-});
-
 /* Страница темы */
 router.get('/:nick', async function(req, res, next) {
   var found = await Topic.find({ nick: req.params.nick });
