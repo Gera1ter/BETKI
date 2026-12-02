@@ -14,18 +14,11 @@
         </button>
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="/topics/dodge">Neon Dodge</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/topics/controls">Управление</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/topics/autoplay">Автопилот</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/topics/tech">Как устроена игра</a>
-          </li>
+            <% if (typeof nav == 'object' && nav) { nav.forEach(function(item) { %>
+              <li class="nav-item">
+                <a class="nav-link" href="/topics/<%= item.nick %>"><%= item.title %></a>
+              </li>
+            <% }) } %>
           </ul>
         </div>
       </div>
