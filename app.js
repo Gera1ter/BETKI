@@ -39,6 +39,8 @@ app.use(function(req, res, next) {
   next();
 });
 
+app.use(require('./middlewares/createMenu.js'));
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/topics', topicsRouter);
