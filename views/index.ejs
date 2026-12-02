@@ -1,12 +1,23 @@
 <% layout('./layout/page.ejs') %>
 
-<% if (user) { %>
-  <h1>Привет <%= user.username %></h1>
-<% } else { %>
-  <h1>Привет незалогиненный пользователь</h1>
-  <p>Войдите, чтобы видеть все страницы сайта.</p>
-<% } %>
-
 <h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик: <%= counter %></p>
+<p>Справочник по игре Neon Dodge.</p>
+<% if (user) { %>
+  <p>Привет, <%= user.username %>!</p>
+<% } else { %>
+  <p>Войдите, чтобы открыть страницы тем.</p>
+<% } %>
+<a class="btn btn-outline-info mb-4" href="/game/">Играть</a>
+
+<div class="row g-3">
+  <% topics.forEach(function(item) { %>
+    <div class="col-sm-6 col-lg-3">
+      <a class="card h-100 text-decoration-none" href="/topics/<%= item.nick %>">
+        <img class="card-img-top" src="<%= item.avatar %>" alt="">
+        <div class="card-body"><%= item.title %></div>
+      </a>
+    </div>
+  <% }) %>
+</div>
+
+<p class="mt-4 text-secondary">Счетчик: <%= counter %></p>

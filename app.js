@@ -1,3 +1,5 @@
+require('dotenv').config();
+var mongoUrl = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/neon2026';
 var session = require('express-session');
 var MongoStore = require('connect-mongo');
 var createError = require('http-errors');
@@ -6,7 +8,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
-mongoose.connect('mongodb://127.0.0.1:27017/neon2026');
+mongoose.connect(mongoUrl);
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -26,12 +28,12 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-  secret: 'NeonArcade',
+  secret: process.env.SESSION_SECRET || 'dev-secret',
   cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
   saveUninitialized: true,
-  store: MongoStore.create({ mongoUrl: 'mongodb://127.0.0.1:27017/neon2026' })
+  store: MongoStore.create({ mongoUrl: mongoUrl })
 }));
 
 app.use(function(req, res, next) {
