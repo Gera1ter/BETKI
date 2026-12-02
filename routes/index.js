@@ -12,4 +12,13 @@ router.get('/logreg', function(req, res, next) {
   res.render('logreg', { title: 'Вход' });
 });
 
+/* POST login/registration page. */
+router.post('/logreg', function(req, res, next) {
+  var username = req.body.username;
+  var password = req.body.password;
+  console.log(username);
+  console.log(password);
+  res.send('Данные получены');
+});
+
 module.exports = router;
