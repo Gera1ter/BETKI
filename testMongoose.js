@@ -1,5 +1,11 @@
 const mongoose = require('mongoose');
-const Topic = mongoose.model('Topic', { name: String });
+var schema = mongoose.Schema({ name: String });
+
+schema.methods.glow = function() {
+  console.log(this.name + ' светится');
+};
+
+const Topic = mongoose.model('Topic', schema);
 
 async function main() {
   try {
@@ -8,7 +14,7 @@ async function main() {
     });
     const kitty = new Topic({ name: 'Неон' });
     await kitty.save();
-    console.log('Готово');
+    kitty.glow();
   } finally {
     await mongoose.disconnect();
   }
