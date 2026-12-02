@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+var User = require('../models/user').User;
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
@@ -13,12 +14,28 @@ router.get('/logreg', function(req, res, next) {
 });
 
 /* POST login/registration page. */
-router.post('/logreg', function(req, res, next) {
-  var username = req.body.username;
-  var password = req.body.password;
-  console.log(username);
-  console.log(password);
-  res.send('Данные получены');
+router.post('/logreg', async function(req, res, next) {
+  try {
+    var username = req.body.username;
+    var password = req.body.password;
+    var users = await User.find({ username: username });
+    if (!users.length) {
+      var user = new User({ username: username, password: password });
+      await user.save();
+      req.session.user_id = user._id;
+      res.redirect('/');
+    } else {
+      var foundUser = users[0];
+      if (foundUser.checkPassword(password)) {
+        req.session.user_id = foundUser._id;
+        res.redirect('/');
+      } else {
+        res.render('logreg', { title: 'Вход' });
+      }
+    }
+  } catch (err) {
+    next(err);
+  }
 });
 
 module.exports = router;
