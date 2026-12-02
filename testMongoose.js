@@ -1,13 +1,7 @@
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/testMongooseNeon');
 
-var schema = mongoose.Schema({ name: String });
+var Topic = require('./models/topic.js').Topic;
 
-schema.methods.glow = function() {
-  console.log(this.name + ' светится');
-};
-
-const Topic = mongoose.model('Topic', schema);
-
-const kitty = new Topic({ name: 'Неон' });
-kitty.save().then(() => kitty.glow());
+var topic = new Topic({ title: 'Neon Dodge', nick: 'dodge' });
+topic.save().then(() => console.log('Сохранено'));
